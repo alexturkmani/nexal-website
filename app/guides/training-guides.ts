@@ -114,9 +114,11 @@ export const trainingGuides: Guide[] = [
   },
   {
     slug: 'record-workout-rest-times',
-    title: 'Recording workout rest times without confusing the interval',
-    metaTitle: 'Recording Workout Rest Times Clearly',
-    description: 'Define what your rest timer measures, distinguish planned and actual breaks, and record useful context without chasing false precision.',
+    updatedAt: '2026-12-18',
+    title: 'How to record rest times between sets without confusing the interval',
+    metaTitle: 'How to Track Rest Time Between Sets',
+    description: 'Time rest from the end of one set to the start of the next, log planned and actual rest separately and note interruptions. Free rest timer in Nexal.',
+    answer: { question: 'How should you record rest time between sets?', text: 'Time rest from the end of one set to the start of the next set of the same exercise, and use that definition every session. Keep the rest your programme prescribes separate from the rest you actually took, and note interruptions instead of rounding them away. Nexal’s free workout logger includes a rest timer between sets.' },
     publishedAt: '2026-10-11', category: 'WORKOUT TRACKING', readTime: '5 min read',
     intro: 'A rest-time entry is hard to interpret if one session measures from the end of a set and another measures from when you pick up your phone. This guide helps people following established rest instructions make their timing records consistent.',
     takeaway: 'Define the start and end of the interval, preserve the programme instruction separately and record interruptions honestly. Timing is context, not a reason to rush the next set.',
@@ -145,15 +147,17 @@ export const trainingGuides: Guide[] = [
     feature: { href: '/ai-workout-planner', label: 'See Nexal workout tracking and AI planning', text: 'Keep completed workouts in free history; use your own timing method where needed.' },
     sources: [{ href: '/ai-workout-planner', label: 'Nexal: workout tracking and Premium planning' }],
     faqs: [
-      { question: 'Is a Nexal rest timer required for this workflow?', answer: 'No. A built-in rest timer is not assumed. Use a separate stopwatch and companion record if needed.' },
+      { question: 'Does Nexal have a rest timer?', answer: 'Yes. The free workout logger includes a rest timer between sets, with no subscription needed. A separate stopwatch works too, as long as you time the same interval each session.' },
       { question: 'Should I enter the usual rest time if I forgot to measure?', answer: 'Mark it as not measured or clearly estimated. Keep the usual programme instruction separate from the observed result.' }
     ]
   },
   {
     slug: 'track-missed-workouts-without-doubling',
-    title: 'Tracking missed workouts without doubling the next session',
-    metaTitle: 'Track Missed Workouts Without Doubling Up',
-    description: 'Keep missed appointments separate from workout history, record partial sessions honestly and make a clear next-session decision.',
+    updatedAt: '2026-12-18',
+    title: 'Missed a workout? Track it without doubling the next session',
+    metaTitle: 'Missed a Workout? Track It Without Doubling Up',
+    description: 'Missed a gym session? Mark it as missed rather than completed, log any partial work honestly and decide whether to resume, skip or reschedule.',
+    answer: { question: 'What should you do after missing a workout?', text: 'Do not log the missed session as completed, and do not automatically squeeze it into the next one. Mark the appointment as missed in your plan, record any partial work as what you actually did, then decide with your coach or programme whether to resume the sequence, skip the session or reschedule the week.' },
     publishedAt: '2026-10-11', category: 'WORKOUT PLANNING', readTime: '5 min read',
     intro: 'A missed gym appointment creates two separate questions: how to record the gap and what to do next. This guide helps people with an existing programme answer the first accurately and take a clear, informed question to the programme author for the second.',
     takeaway: 'Keep missed appointments in the planning record and completed work in workout history. A gap is information about the week, not an instruction to combine sessions.',

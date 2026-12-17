@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import SeoLanding from '../../components/SeoLanding';
 import { seoPageMetadata } from '../../site-config';
+import { premiumPlans } from '../../schema';
+
+const [monthly, yearly] = premiumPlans;
 
 const page = {
   path: '/compare/fitbod-alternative',
-  title: 'Fitbod Alternative with Meal Planning',
-  description: 'Compare Nexal and Fitbod on Android: AI workout plans, meal and macro planning, free logging and watch support, with each app’s strengths stated plainly.',
+  title: 'Fitbod Alternatives for Android: Nexal vs Fitbod',
+  description: 'Need a Fitbod alternative with meal planning? Compare Nexal and Fitbod on Android: AI workout plans, macro tracking, free logging, price and watches.',
 };
 
 export const metadata: Metadata = seoPageMetadata(page.path, page.title, page.description);
@@ -15,7 +18,7 @@ export default function Page() {
     page={page}
     slug="compare_fitbod"
     kicker="AN HONEST COMPARISON"
-    title="A Fitbod alternative for Android with meal planning"
+    title="A Fitbod alternative for Android that plans your meals too"
     intro="Fitbod is a focused strength app that adjusts each workout to your logged sets and recovery. Nexal is an Android app that pairs AI workout plans with AI meal plans and free calorie and macro logging. If nutrition is part of your plan, here is how they compare."
     sectionTitle="Why people look at Nexal instead"
     guideTopic="CHOOSING AN APP"
@@ -56,6 +59,7 @@ export default function Page() {
         { feature: 'Meal planning', nexal: 'Premium: AI meal plans from calorie and macro targets that avoid listed allergies', other: 'Not offered in the app' },
         { feature: 'Calorie and macro logging', nexal: 'Free', other: 'Not offered in the app' },
         { feature: 'Workout logging and history', nexal: 'Free: sets, reps, weight, rest timer and weekly volume', other: 'Detailed logging and progress views with a subscription' },
+        { feature: 'Price', nexal: `Free logging; Premium US$${monthly.price}/month or US$${yearly.price}/year with a 14-day free trial for eligible new subscribers`, other: 'Subscription after a free trial; check Google Play for your local price' },
         { feature: 'Platforms and watches', nexal: 'Android phone only; no watch app', other: 'iPhone and Android, with Apple Watch and Wear OS apps' },
       ],
     }}
@@ -75,11 +79,11 @@ export default function Page() {
       { title: 'Count the cost of two apps', text: 'A workout subscription plus a separate nutrition subscription can cost more than one app covering both. Compare current Google Play prices in your region before deciding.' },
     ]}
     faqs={[
+      { q: 'What is the best Fitbod alternative with meal planning?', a: 'If you want workouts and meals planned in one Android app, Nexal is built for that: Premium generates a 6 or 8 week workout plan and daily meal plans from your calorie and macro targets, and workout and food logging are free. If you only want adaptive strength sessions, Fitbod remains a strong choice.' },
+      { q: 'How much does Nexal cost compared with Fitbod?', a: `Nexal is free to download, and workout and food logging stay free. Premium costs US$${monthly.price} a month or US$${yearly.price} a year, with a 14-day free trial for eligible new subscribers; Google Play shows your local price before you subscribe. Fitbod is a subscription after its free trial, so compare current prices in your region.` },
       { q: 'Does Fitbod include meal planning or calorie tracking?', a: 'Fitbod focuses on workouts and does not offer meal planning or food logging in the app. Nexal includes free calorie and macro logging and AI meal plans with Premium.' },
-      { q: 'Is Nexal free to use?', a: 'Yes. Workout logging and calorie and macro logging are free with no time limit. Premium adds AI workout plans, AI meal plans, AI macro estimates and barcode scanning.' },
       { q: 'Does Nexal adapt every workout like Fitbod?', a: 'No. Nexal Premium generates a six or eight week plan up front, which you can regenerate when your goals or schedule change. Fitbod adjusts each session.' },
       { q: 'Does Nexal work on Wear OS or Apple Watch?', a: 'Not currently. Nexal is an Android phone app. Fitbod offers Apple Watch and Wear OS apps.' },
-      { q: 'Can I use Nexal for nutrition and keep Fitbod for training?', a: 'Yes. Nexal food logging is free, so you can use it alongside a workout app. You can also log workouts in Nexal later if you want everything in one place.' },
     ]}
   />;
 }

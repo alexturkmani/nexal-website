@@ -6,6 +6,7 @@ import { BrandMark, PlayButton, SiteFooter } from './components/MarketingUi';
 import Image from 'next/image';
 import Link from 'next/link';
 import GuideCards from './guides/GuideCards';
+import PlanStrip from './components/PlanStrip';
 
 const page = {
   path: '/',
@@ -59,7 +60,7 @@ export default function Home() {
     </div></section>
 
     <section className="premium-section shell" id="premium"><div className="premium-card"><div className="premium-glow"/><div className="premium-copy"><span className="section-kicker light">NEXAL PREMIUM</span><h2>Personalised AI workout<br />and <em>meal plans.</em></h2><p>Create a training and nutrition plan around your goals, schedule and preferences. Premium adds AI planning and food tools to Nexal&apos;s daily tracking experience.</p><div className="premium-pills"><span>✦ AI workout plans</span><span>✦ AI meal plans</span><span>✦ Barcode scanning</span></div><PlayButton path="/" placement="premium" /></div><div className="premium-phone"><div className="premium-screen"><Image src="/app/workouts.webp" alt="Nexal Premium AI workout plan showing coach notes, training days and exercises with sets, reps and rest times" width={720} height={1600} sizes="310px" loading="lazy" /></div></div></div></section>
-
+    <PlanStrip path="/" />
     <section className="faq-section shell" id="faq"><div><span className="section-kicker">THE DETAILS</span><h2>Nexal app<br /><em>questions.</em></h2></div><div className="faq-list">{faqs.map((faq, index) => <details key={faq.question} open={index === 0}><summary>{faq.question}<span>+</span></summary><p>{faq.answer}</p></details>)}</div></section>
 
     <section className="final-cta"><div className="shell"><BrandMark lazy /><h2>Your next chapter<br />starts <em>today.</em></h2><p>Start with free tracking. Unlock AI plans when you are ready.</p><PlayButton path="/" placement="final_cta"/></div></section>

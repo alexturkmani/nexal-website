@@ -8,13 +8,14 @@ import { guides, guideDates, libraryUpdatedDate } from './guides/content';
  * search engines keep trusting <lastmod>.
  */
 const pageUpdated = {
-  home: '2026-11-16',
-  landing: '2026-11-20',
+  home: '2026-12-18',
+  landing: '2026-12-18',
   freeTrackers: '2026-11-20',
   /** Last copy change. Competitor facts in the tables were last checked on the date shown on each page. */
   comparisons: '2026-11-20',
+  fitbod: '2026-12-18',
   about: '2026-10-11',
-  privacy: '2026-09-01',
+  privacy: '2026-11-23',
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -28,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/free-calorie-and-macro-tracker`, lastModified: pageUpdated.freeTrackers, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/free-workout-tracker-app`, lastModified: pageUpdated.freeTrackers, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/compare/myfitnesspal-alternative`, lastModified: pageUpdated.comparisons, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${siteUrl}/compare/fitbod-alternative`, lastModified: pageUpdated.comparisons, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/compare/fitbod-alternative`, lastModified: pageUpdated.fitbod, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/guides`, lastModified: newestGuide, changeFrequency: 'weekly', priority: 0.8 },
     ...guideEntries,
     { url: `${siteUrl}/about`, lastModified: pageUpdated.about, changeFrequency: 'yearly', priority: 0.3 },

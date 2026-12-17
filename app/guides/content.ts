@@ -21,6 +21,8 @@ export type Guide = {
   feature: { href: string; label: string; text: string };
   sources: { href: string; label: string }[];
   faqs: { question: string; answer: string }[];
+  /** A two-to-four sentence direct answer to the page's main search question, shown above the takeaway. */
+  answer?: { question: string; text: string };
   /** Hand-picked related guides shown under the takeaway as "Read next". */
   seeAlso?: { slug: string; label: string }[];
 };

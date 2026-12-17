@@ -70,6 +70,12 @@ for (const { loc } of entries) {
       assert.ok((facts.match(/<dt>/g) || []).length >= 6, `${path}: Nexal at a glance facts`);
       assert.ok(facts.includes('US$12.99'), `${path}: facts state the price`);
     }
+    // Free vs Premium plan strip on the home page and the planner pages that sell Premium.
+    if (['/', '/workout-meal-planner-app', '/ai-workout-planner', '/ai-meal-planner'].includes(path)) {
+      const plans = html.match(/<section class="plan-strip[^"]*" id="pricing"[^>]*>(.*?)<\/section>/s)?.[1] || '';
+      for (const text of ['US$0', 'US$12.99', 'US$110.00', '14-day free trial']) assert.ok(plans.includes(text), `${path}: pricing strip states ${text}`);
+      assert.match(decode(plans), /utm_content(=|%3D)pricing/, `${path}: pricing strip Play button tagged`);
+    }
     assert.equal(app.applicationCategory, 'HealthApplication');
     assert.equal(app.operatingSystem, 'Android');
     assert.ok(app.offers.some(offer => offer.price === '0.00'), `${path}: free offer`);
@@ -87,6 +93,11 @@ for (const { loc } of entries) {
   }
   if (path.startsWith('/guides/')) {
     assert.ok(html.includes('written with AI assistance'), `${path}: AI-assistance authorship line`);
+    // Quick answer block on the guides that rank for a direct question.
+    if (['/guides/kcal-versus-kj-food-diary', '/guides/record-workout-rest-times', '/guides/track-missed-workouts-without-doubling', '/guides/fitness-app-busy-parents'].includes(path)) {
+      const answer = html.match(/<section class="guide-answer" id="answer"[^>]*>.*?<h2[^>]*>(.*?)<\/h2>\s*<p>(.*?)<\/p>/s);
+      assert.ok(answer && answer[1].endsWith('?') && answer[2].length > 150, `${path}: quick answer block`);
+    }
     const article = nodes.find(node => types(node).includes('Article'));
     assert.ok(article && types(article).includes('TechArticle'), `${path}: Article/TechArticle`);
     assert.ok(isDate(article.datePublished) && isDate(article.dateModified) && article.dateModified >= article.datePublished, `${path}: article dates`);
