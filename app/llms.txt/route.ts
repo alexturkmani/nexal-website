@@ -13,6 +13,8 @@ const pageSummaries: Record<string, string> = {
   '/ai-meal-planner': 'AI daily meal plans built from calorie and macro targets (Premium)',
   '/free-calorie-and-macro-tracker': 'what calorie and macro logging includes for free, and what Premium adds',
   '/free-workout-tracker-app': 'free workout logging, history, weekly volume and streaks',
+  '/tools/kcal-to-kj-calculator': 'free web calculator converting kilojoules and calories (1 kcal = 4.184 kJ), with a portion scaler and conversion tables',
+  '/pricing': 'what is free, what Premium costs (monthly and yearly), the 14-day trial and how to cancel in Google Play',
   '/compare/myfitnesspal-alternative': 'feature-by-feature comparison of Nexal and MyFitnessPal, with sources',
   '/compare/fitbod-alternative': 'feature-by-feature comparison of Nexal and Fitbod, with sources',
 };

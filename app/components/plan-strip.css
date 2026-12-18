@@ -18,5 +18,5 @@
 .plan-card-premium li{color:#e4eae5}
 .plan-card-premium li::before{color:var(--lime)}
 .plan-strip-cta{display:flex;align-items:center;gap:22px;margin-top:26px}
-.plan-strip-cta p{color:var(--muted);font-size:13px;line-height:1.6;margin:0;max-width:420px}
+.plan-strip-cta a:not(.play-button){color:#0b7a4b;font-weight:750;text-decoration:underline;text-underline-offset:3px}.plan-strip-cta p{color:var(--muted);font-size:13px;line-height:1.6;margin:0;max-width:420px}
 @media(max-width:700px){.plan-strip{padding-bottom:70px}.plan-strip-grid{grid-template-columns:1fr}.plan-card{padding:22px}.plan-strip-cta{flex-direction:column;align-items:flex-start;gap:14px}}

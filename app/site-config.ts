@@ -26,6 +26,7 @@ export function playCampaign(path: string): string {
   if (clean === 'guides') return 'guides_hub';
   if (clean.startsWith('guides/')) return `guide_${clean.slice('guides/'.length)}`;
   if (clean.startsWith('compare/')) return `compare_${clean.slice('compare/'.length)}`;
+  if (clean.startsWith('tools/')) return `tool_${clean.slice('tools/'.length)}`;
   if (landingPages.has(clean)) return `landing_${clean}`;
   return `page_${clean.replace(/\//g, '_')}`;
 }

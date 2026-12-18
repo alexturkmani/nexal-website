@@ -46,6 +46,7 @@ export const nutritionGuides: Guide[] = [
     metaTitle: 'How Many kJ in a Calorie? Kcal to kJ Conversion',
     description: 'One food calorie (kcal) is about 4.2 kJ. Convert kilojoules to calories for your food diary, with a worked label example and the mistakes to avoid.',
     answer: { question: 'How many kJ are in a calorie?', text: 'One food calorie (a kilocalorie, kcal) is about 4.2 kilojoules (kJ); the exact figure is 4.184. To turn kJ into kcal, divide by 4.2: a 1,000 kJ snack is about 238 kcal. To turn kcal into kJ, multiply by 4.2. Convert only the energy value. Protein, carbohydrate and fat stay in grams.' },
+    tool: { href: '/tools/kcal-to-kj-calculator', label: 'Convert any label value with the kcal to kJ calculator' },
     category: 'NUTRITION TRACKING', readTime: '5 min read',
     intro: 'An Australian package may list kilojoules while a food diary asks for calories. For shoppers using labels from different markets, that mismatch can make an ordinary snack look much larger or smaller in the log than it really is.',
     takeaway: 'Convert the energy unit and scale the portion as separate steps. Keep protein, carbohydrate and fat in their stated units rather than applying an energy conversion to them.',

@@ -83,6 +83,20 @@ for (const { loc } of entries) {
     for (const offer of app.offers) assert.match(offer.price, /^\d+\.\d{2}$/, `${path}: offer price`);
     for (const feature of ['AI workout', 'AI meal', 'Barcode', 'macro']) assert.ok(app.featureList.some(item => item.includes(feature)), `${path}: featureList ${feature}`);
   }
+  if (path === '/pricing') {
+    const app = nodes.find(node => types(node).includes('SoftwareApplication'));
+    assert.ok(app?.offers?.some(offer => offer.price === '12.99') && app.offers.some(offer => offer.price === '110.00'), '/pricing: offers in schema');
+    assert.ok(/<section class="plan-strip[^"]*" id="pricing"/.test(html), '/pricing: plan strip');
+    assert.ok(types(page).includes('FAQPage') && page.mainEntity.length >= 5, '/pricing: pricing FAQ');
+    for (const text of ['14-day free trial', 'Payments and subscriptions', 'US$110.00']) assert.ok(decode(html).includes(text), `/pricing: states ${text}`);
+  }
+  if (path === '/tools/kcal-to-kj-calculator') {
+    const tool = nodes.find(node => types(node).includes('WebApplication'));
+    assert.ok(tool && tool.isAccessibleForFree === true && tool.offers?.price === '0.00', `${path}: WebApplication schema`);
+    assert.ok(/<input[^>]*value="1000"/.test(html) && /<input[^>]*value="239"/.test(html), `${path}: calculator server-renders 1000 kJ = 239 kcal`);
+    assert.ok(/<th scope="row">8,700<\/th><td>2,079<\/td>/.test(html), `${path}: conversion table`);
+    assert.ok(/<section class="guide-answer" id="answer"/.test(html), `${path}: quick answer`);
+  }
   if (path.startsWith('/compare/')) {
     const table = html.match(/<table[^>]*>.*?<\/table>/s)?.[0];
     assert.ok(table, `${path}: comparison table`);
@@ -118,7 +132,7 @@ assert.equal(llms.status, 200, '/llms.txt status');
 assert.match(llms.headers.get('content-type') || '', /^text\/plain/, '/llms.txt content type');
 const llmsText = await llms.text();
 assert.ok(llmsText.startsWith('# Nexal (Nexal Fitness)'), '/llms.txt title');
-for (const path of landing.filter(p => p !== '/')) assert.ok(llmsText.includes(`${origin}${path})`), `/llms.txt lists ${path}`);
+for (const path of [...landing.filter(p => p !== '/'), '/pricing', '/tools/kcal-to-kj-calculator']) assert.ok(llmsText.includes(`${origin}${path})`), `/llms.txt lists ${path}`);
 for (const fact of ['US$12.99', 'US$110.00', '14-day free trial', 'Not available on iPhone', 'No searchable food database']) assert.ok(llmsText.includes(fact), `/llms.txt states: ${fact}`);
 assert.equal([...llmsText.matchAll(/\(https:\/\/www\.nexalfitness\.com\/guides\/[^)]+\)/g)].length, entries.filter(e => new URL(e.loc).pathname.startsWith('/guides/')).length, '/llms.txt lists every guide');
 console.log(`PASS structured data: ${entries.length} pages, JSON-LD parses, refs resolve, FAQ mirrors accordions`);

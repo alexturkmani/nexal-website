@@ -32,6 +32,8 @@ export const productLinks = [
   { href: '/ai-meal-planner', label: 'AI meal planner', short: 'AI meal planner' },
   { href: '/free-calorie-and-macro-tracker', label: 'Free calorie and macro tracker', short: 'Free macro tracker' },
   { href: '/free-workout-tracker-app', label: 'Free workout tracker and gym log', short: 'Free workout tracker' },
+  { href: '/tools/kcal-to-kj-calculator', label: 'Kcal to kJ calculator', short: 'Kcal to kJ calculator' },
+  { href: '/pricing', label: 'Nexal pricing: Free vs Premium', short: 'Pricing' },
   { href: '/compare/myfitnesspal-alternative', label: 'Nexal vs MyFitnessPal', short: 'MyFitnessPal alternative' },
   { href: '/compare/fitbod-alternative', label: 'Nexal vs Fitbod', short: 'Fitbod alternative' },
 ];

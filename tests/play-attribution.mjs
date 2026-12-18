@@ -11,6 +11,7 @@ const expectedCampaign = path => {
   if (clean === 'guides') return 'guides_hub';
   if (clean.startsWith('guides/')) return `guide_${clean.slice(7)}`;
   if (clean.startsWith('compare/')) return `compare_${clean.slice(8)}`;
+  if (clean.startsWith('tools/')) return `tool_${clean.slice(6)}`;
   return landing.has(clean) ? `landing_${clean}` : `page_${clean}`;
 };
 

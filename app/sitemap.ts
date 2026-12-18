@@ -14,6 +14,8 @@ const pageUpdated = {
   /** Last copy change. Competitor facts in the tables were last checked on the date shown on each page. */
   comparisons: '2026-11-20',
   fitbod: '2026-12-18',
+  pricing: '2026-12-18',
+  tools: '2026-12-18',
   about: '2026-10-11',
   privacy: '2026-11-23',
 };
@@ -28,6 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/ai-meal-planner`, lastModified: pageUpdated.landing, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/free-calorie-and-macro-tracker`, lastModified: pageUpdated.freeTrackers, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/free-workout-tracker-app`, lastModified: pageUpdated.freeTrackers, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${siteUrl}/pricing`, lastModified: pageUpdated.pricing, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${siteUrl}/tools/kcal-to-kj-calculator`, lastModified: pageUpdated.tools, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/compare/myfitnesspal-alternative`, lastModified: pageUpdated.comparisons, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/compare/fitbod-alternative`, lastModified: pageUpdated.fitbod, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/guides`, lastModified: newestGuide, changeFrequency: 'weekly', priority: 0.8 },

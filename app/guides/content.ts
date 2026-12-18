@@ -23,6 +23,8 @@ export type Guide = {
   faqs: { question: string; answer: string }[];
   /** A two-to-four sentence direct answer to the page's main search question, shown above the takeaway. */
   answer?: { question: string; text: string };
+  /** An interactive tool on this site that does what the guide explains, linked under the quick answer. */
+  tool?: { href: string; label: string };
   /** Hand-picked related guides shown under the takeaway as "Read next". */
   seeAlso?: { slug: string; label: string }[];
 };
